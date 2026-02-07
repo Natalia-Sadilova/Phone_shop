@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <title>Title</title>
+</head>
+<body>
+яйца, шт: 
+{% for eggs %}
+{% if servings > 1 %}
+<p> eggs * servings </p>
+{% endif %}
+{% endfor %}
+молоко, л:
+{% for milk %}
+{% if servings > 1 %}
+<p> milk * servings </p>
+{% endif %}
+{% endfor %}
+соль, ч.л.:
+{% for salt %}
+{% if servings > 1 %}
+<p> salt * servings </p>
+{% endif %}
+{% endfor %}
+</body>
+</html>
