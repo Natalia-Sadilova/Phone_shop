@@ -1,29 +1,26 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
-DATA = ['omlet', 'pasta']
+DATA = {
+    'omlet':{
+            "яйца, шт.": 8,
+            "молоко, мл.": 0.1,
+            "соль, г.": 0.5,
+        },
+    'pasta':{
+        "макароны, гр.": 100,
+        "сыр, гр.": 50,
+        "помидоры, гр.": 200,
+        "соль, гр.": 1.5,
+    }
+}
 
-def omlete(request):
+def recipe(request, name:str):
     servings = int(request.GET.get('servings', 1))
-    context = {
-        'omlet':{
-            "servings": servings,
-            "eggs": 8,
-            "milk": 0.1,
-            "salt": 0.5,
+    context = {}
+    recipe = DATA.get(name)
+    if recipe:
+        context['recipe'] = {
+            ingredient: amount * servings
+            for ingredient, amount in recipe.items()
         }
-    }
-    return render(request, "omlete.html", context) 
-
-def pasta(request):
-    servings = request.GET.get('servings', 1)
-    context = {
-        'pasta':{
-            "servings": servings,
-            "pasta": 100,
-            "chees": 50,
-            "tomato": 200,
-            "salt": 1.5,
-        }
-    }
-    return render(request, "pasta.html", context) 
+    return render(request, "index.html", context) 

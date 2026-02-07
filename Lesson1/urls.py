@@ -17,11 +17,9 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path
-from calculator.views import omlete
-from calculator.views import pasta
+from calculator.views import recipe
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("omlete/<servings>", omlete),
-    path("pasta/<int:servings>", pasta),
+    path("<str:name>/", recipe),
 ]
