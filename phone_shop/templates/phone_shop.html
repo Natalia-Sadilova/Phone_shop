@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Каталог</title>
+    <style>
+        .row {display: flex; gap: 20px;}
+        .phone {padding: 10px;}
+        .name {color: blue;}
+        .href {color: blue;}
+    </style>
+</head>
+<body>
+    <h1>Каталог</h1>
+    <h2>Сортировать по: 
+    <a href="?sort=name" style="text-decoration: none; color: blue; font-size: 15px; margin-right: 20px;">названию</a> 
+    <a href="?sort=min_price" style="text-decoration: none; color: blue; font-size: 15px; margin-right: 20px;">сначала дешёвые</a> 
+    <a href="?sort=max_price" style="text-decoration: none; color: blue; font-size: 15px; margin-right: 20px;">сначала дорогие</a>
+    </h2>
+    <div class="row">
+        {% for phone in phones %}
+        <div class="phone">
+            <h2 class="name">{{ phone.name }}</h2>
+            <p><b> Стоимость: {{ phone.price }} ₽</b></p>
+            <img src="{{ phone.image }}" width="200">
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
